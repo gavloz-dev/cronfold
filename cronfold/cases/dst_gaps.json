@@ -1,0 +1,254 @@
+{
+  "suite": "dst_gaps",
+  "description": "Spring-forward gaps (nonexistent local wall times)",
+  "cases": [
+    {
+      "id": "ny-gap-skip",
+      "expression": "30 2 * * *",
+      "timezone": "America/New_York",
+      "start": "2026-03-08T00:00:00Z",
+      "end": "2026-03-09T08:00:00Z",
+      "policy": {
+        "gap": "skip",
+        "fold": "first"
+      },
+      "dom_dow_mode": "or",
+      "expect": [
+        "2026-03-09T06:30:00Z"
+      ],
+      "rationale": "02:30 does not exist on 2026-03-08 in New York; gap='skip' must drop it.",
+      "tags": [
+        "gap",
+        "1h"
+      ]
+    },
+    {
+      "id": "ny-gap-shift",
+      "expression": "30 2 * * *",
+      "timezone": "America/New_York",
+      "start": "2026-03-08T00:00:00Z",
+      "end": "2026-03-09T08:00:00Z",
+      "policy": {
+        "gap": "shift",
+        "fold": "first"
+      },
+      "dom_dow_mode": "or",
+      "expect": [
+        "2026-03-08T07:30:00Z",
+        "2026-03-09T06:30:00Z"
+      ],
+      "rationale": "02:30 shifted by the exact 60-minute gap fires at 03:30-04:00 (07:30Z), not 03:00.",
+      "tags": [
+        "gap",
+        "1h",
+        "shift"
+      ]
+    },
+    {
+      "id": "berlin-gap-shift",
+      "expression": "15 2 * * *",
+      "timezone": "Europe/Berlin",
+      "start": "2026-03-29T00:00:00Z",
+      "end": "2026-03-30T06:00:00Z",
+      "policy": {
+        "gap": "shift",
+        "fold": "first"
+      },
+      "dom_dow_mode": "or",
+      "expect": [
+        "2026-03-29T01:15:00Z",
+        "2026-03-30T00:15:00Z"
+      ],
+      "rationale": "Europe/Berlin jumps 02:00->03:00 on 2026-03-29; 02:15 shifts to 03:15+02:00.",
+      "tags": [
+        "gap",
+        "shift"
+      ]
+    },
+    {
+      "id": "lord-howe-gap-skip",
+      "expression": "15 2 * * *",
+      "timezone": "Australia/Lord_Howe",
+      "start": "2026-10-03T14:00:00Z",
+      "end": "2026-10-04T16:00:00Z",
+      "policy": {
+        "gap": "skip",
+        "fold": "first"
+      },
+      "dom_dow_mode": "or",
+      "expect": [
+        "2026-10-04T15:15:00Z"
+      ],
+      "rationale": "Lord Howe has a 30-minute DST gap (02:00->02:30); 02:15 is nonexistent.",
+      "tags": [
+        "gap",
+        "30m"
+      ]
+    },
+    {
+      "id": "lord-howe-gap-shift",
+      "expression": "15 2 * * *",
+      "timezone": "Australia/Lord_Howe",
+      "start": "2026-10-03T14:00:00Z",
+      "end": "2026-10-04T16:00:00Z",
+      "policy": {
+        "gap": "shift",
+        "fold": "first"
+      },
+      "dom_dow_mode": "or",
+      "expect": [
+        "2026-10-03T15:45:00Z",
+        "2026-10-04T15:15:00Z"
+      ],
+      "rationale": "A 30-minute gap shifts 02:15 to 02:45 local, preserving the :15 minute.",
+      "tags": [
+        "gap",
+        "30m",
+        "shift"
+      ]
+    },
+    {
+      "id": "santiago-gap-shift",
+      "expression": "45 0 * * *",
+      "timezone": "America/Santiago",
+      "start": "2026-09-05T03:00:00Z",
+      "end": "2026-09-06T06:00:00Z",
+      "policy": {
+        "gap": "shift",
+        "fold": "first"
+      },
+      "dom_dow_mode": "or",
+      "expect": [
+        "2026-09-05T04:45:00Z",
+        "2026-09-06T04:45:00Z"
+      ],
+      "rationale": "Chile spring-forward at midnight; 00:45 shifts to 01:45 local.",
+      "tags": [
+        "gap",
+        "shift"
+      ]
+    },
+    {
+      "id": "caracas-gap-shift",
+      "expression": "30 2 * * *",
+      "timezone": "America/Caracas",
+      "start": "2016-04-30T06:00:00Z",
+      "end": "2016-05-01T09:00:00Z",
+      "policy": {
+        "gap": "shift",
+        "fold": "first"
+      },
+      "dom_dow_mode": "or",
+      "expect": [
+        "2016-04-30T07:00:00Z",
+        "2016-05-01T07:00:00Z"
+      ],
+      "rationale": "Venezuela's 30-minute shift on 2016-05-01: 02:30 shifts by 30 minutes.",
+      "tags": [
+        "gap",
+        "30m",
+        "historical"
+      ]
+    },
+    {
+      "id": "apia-skipped-day-skip",
+      "expression": "30 12 30 12 *",
+      "timezone": "Pacific/Apia",
+      "start": "2011-12-29T00:00:00Z",
+      "end": "2011-12-31T12:00:00Z",
+      "policy": {
+        "gap": "skip",
+        "fold": "first"
+      },
+      "dom_dow_mode": "or",
+      "expect": [],
+      "rationale": "Samoa skipped 2011-12-30 entirely when crossing the date line; no fire that day.",
+      "tags": [
+        "gap",
+        "24h",
+        "historical"
+      ]
+    },
+    {
+      "id": "apia-skipped-day-shift",
+      "expression": "30 12 30 12 *",
+      "timezone": "Pacific/Apia",
+      "start": "2011-12-29T00:00:00Z",
+      "end": "2012-01-01T00:00:00Z",
+      "policy": {
+        "gap": "shift",
+        "fold": "first"
+      },
+      "dom_dow_mode": "or",
+      "expect": [
+        "2011-12-30T22:30:00Z"
+      ],
+      "rationale": "24-hour gap shifts 2011-12-30 12:30 to 2011-12-31 12:30 local.",
+      "tags": [
+        "gap",
+        "24h",
+        "shift"
+      ]
+    },
+    {
+      "id": "berlin-gap-skip-boundary",
+      "expression": "0 2 * * *",
+      "timezone": "Europe/Berlin",
+      "start": "2026-03-29T00:00:00Z",
+      "end": "2026-03-29T02:00:00Z",
+      "policy": {
+        "gap": "skip",
+        "fold": "first"
+      },
+      "dom_dow_mode": "or",
+      "expect": [],
+      "rationale": "Exclusive end boundary: 01:00Z is included, later ones excluded.",
+      "tags": [
+        "gap",
+        "boundary"
+      ]
+    },
+    {
+      "id": "southern-gap",
+      "expression": "30 2 * * *",
+      "timezone": "Australia/Sydney",
+      "start": "2026-10-04T00:00:00Z",
+      "end": "2026-10-05T00:00:00Z",
+      "policy": {
+        "gap": "shift",
+        "fold": "first"
+      },
+      "dom_dow_mode": "or",
+      "expect": [
+        "2026-10-04T15:30:00Z"
+      ],
+      "rationale": "Southern hemisphere spring-forward.",
+      "tags": [
+        "gap",
+        "shift"
+      ]
+    },
+    {
+      "id": "apollo-45min-shift-gap",
+      "expression": "15 2 * * *",
+      "timezone": "America/St_Johns",
+      "start": "2026-03-08T03:00:00Z",
+      "end": "2026-03-09T08:00:00Z",
+      "policy": {
+        "gap": "shift",
+        "fold": "first"
+      },
+      "dom_dow_mode": "or",
+      "expect": [
+        "2026-03-08T05:45:00Z",
+        "2026-03-09T04:45:00Z"
+      ],
+      "rationale": "Newfoundland (-03:30/-02:30) spring gap.",
+      "tags": [
+        "gap",
+        "shift",
+        "offset"
+      ]
+    }
+  ]
+}

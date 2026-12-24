@@ -1,0 +1,17 @@
+# Example Kubernetes CronJob with an explicit timeZone.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: nightly-backup
+spec:
+  schedule: "30 2 * * *"
+  timeZone: Australia/Lord_Howe
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: backup
+              image: busybox:1.36
+              command: ["/bin/sh", "-c", "echo backup"]

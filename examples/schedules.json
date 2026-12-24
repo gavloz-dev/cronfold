@@ -1,0 +1,14 @@
+[
+  {
+    "expression": "30 2 * * *",
+    "timezone": "America/New_York",
+    "label": "nightly database backup",
+    "policy": {"gap": "shift", "fold": "first"}
+  },
+  {
+    "expression": "30 1 * * *",
+    "timezone": "Europe/Berlin",
+    "label": "report generation",
+    "policy": {"gap": "skip", "fold": "both"}
+  }
+]

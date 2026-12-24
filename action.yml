@@ -1,0 +1,63 @@
+name: "cronfold DST audit"
+description: "Audit cron schedules in your repository for daylight-saving gap and fold hazards."
+author: "taraprive"
+branding:
+  icon: "clock"
+  color: "orange"
+
+inputs:
+  path:
+    description: "File or directory to scan (crontab, GitHub Actions YAML, Kubernetes CronJob YAML, JSON)"
+    required: false
+    default: "."
+  expression:
+    description: "Single cron expression to audit instead of scanning paths"
+    required: false
+  timezone:
+    description: "Default IANA timezone when a source does not declare one"
+    required: false
+    default: "UTC"
+  gap:
+    description: "Policy for nonexistent wall times: skip or shift"
+    required: false
+    default: "skip"
+  fold:
+    description: "Policy for ambiguous wall times: first, last, or both"
+    required: false
+    default: "first"
+  horizon-days:
+    description: "Number of days to audit from now (or --start)"
+    required: false
+    default: "730"
+  format:
+    description: "Output format: text, json, sarif, or junit"
+    required: false
+    default: "text"
+  fail-on:
+    description: "Exit with failure on: error, warning, or none"
+    required: false
+    default: "error"
+
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+    - name: Install cronfold
+      shell: bash
+      run: python -m pip install "${{ github.action_path }}"
+    - name: Audit schedules
+      shell: bash
+      run: |
+        if [ -n "${{ inputs.expression }}" ]; then
+          python -m cronfold check -e "${{ inputs.expression }}" \
+            --timezone "${{ inputs.timezone }}" --gap "${{ inputs.gap }}" \
+            --fold "${{ inputs.fold }}" --horizon-days "${{ inputs.horizon-days }}" \
+            --format "${{ inputs.format }}" --fail-on "${{ inputs.fail-on }}"
+        else
+          python -m cronfold check "${{ inputs.path }}" \
+            --timezone "${{ inputs.timezone }}" --gap "${{ inputs.gap }}" \
+            --fold "${{ inputs.fold }}" --horizon-days "${{ inputs.horizon-days }}" \
+            --format "${{ inputs.format }}" --fail-on "${{ inputs.fail-on }}"
+        fi

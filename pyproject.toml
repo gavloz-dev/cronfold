@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cronfold"
+version = "0.1.0"
+description = "Formal DST-semantics specification, reference oracle, and conformance harness for cron schedulers"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "taraprive" }]
+keywords = ["cron", "dst", "timezone", "conformance", "scheduler", "zoneinfo"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Software Development :: Testing",
+    "Topic :: System :: Systems Administration",
+]
+dependencies = []
+
+[project.optional-dependencies]
+tzdata = ["tzdata>=2024.1"]
+dev = ["pytest>=8", "coverage>=7", "croniter>=5", "ruff>=0.6"]
+
+[project.scripts]
+cronfold = "cronfold.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/taraprive/cronfold"
+Repository = "https://github.com/taraprive/cronfold"
+Issues = "https://github.com/taraprive/cronfold/issues"
+Changelog = "https://github.com/taraprive/cronfold/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["cronfold*"]
+
+[tool.setuptools.package-data]
+cronfold = ["py.typed", "cases/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["property: seeded property/fuzz tests", "e2e: end-to-end CLI tests"]
+
+[tool.coverage.run]
+source = ["cronfold"]
+branch = true
+parallel = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 90

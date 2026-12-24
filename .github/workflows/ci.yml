@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: py${{ matrix.python-version }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, python-version: "3.10" }
+          - { os: ubuntu-latest, python-version: "3.11" }
+          - { os: ubuntu-latest, python-version: "3.12" }
+          - { os: ubuntu-latest, python-version: "3.13" }
+          - { os: windows-latest, python-version: "3.11" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,tzdata]"
+      - name: Ruff lint
+        run: ruff check .
+      - name: Unit, integration, property, and E2E tests
+        run: |
+          python -m coverage erase
+          python -m coverage run -m pytest -q
+          python -m coverage combine
+          python -m coverage report -m
+      - name: Corpus self-check
+        run: python -m cronfold conformance --self-check
+      - name: Reference adapter conformance
+        run: python -m cronfold conformance --adapter "python adapters/reference_adapter.py"
+      - name: Differential conformance (croniter)
+        run: python -m cronfold conformance --adapter "python adapters/croniter_adapter.py"
+
+  dependency-audit:
+    name: runtime dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install runtime package only
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install . pip-audit
+      - name: Audit installed dependencies
+        run: python -m pip-audit

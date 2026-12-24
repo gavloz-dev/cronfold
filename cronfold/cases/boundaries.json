@@ -1,0 +1,46 @@
+{
+  "suite": "boundaries",
+  "description": "Offsets, hemisphere, and window boundaries",
+  "cases": [
+    {
+      "id": "kolkata-half-hour",
+      "expression": "30 2 * * *",
+      "timezone": "Asia/Kolkata",
+      "start": "2026-03-01T00:00:00Z",
+      "end": "2026-03-02T00:00:00Z",
+      "policy": {
+        "gap": "skip",
+        "fold": "first"
+      },
+      "dom_dow_mode": "or",
+      "expect": [
+        "2026-03-01T21:00:00Z"
+      ],
+      "rationale": "+05:30 offset conversion to UTC (21:00Z previous day).",
+      "tags": [
+        "offset",
+        "fixed"
+      ]
+    },
+    {
+      "id": "kathmandu-45min",
+      "expression": "0 0 * * *",
+      "timezone": "Asia/Kathmandu",
+      "start": "2026-06-01T00:00:00Z",
+      "end": "2026-06-02T00:00:00Z",
+      "policy": {
+        "gap": "skip",
+        "fold": "first"
+      },
+      "dom_dow_mode": "or",
+      "expect": [
+        "2026-06-01T18:15:00Z"
+      ],
+      "rationale": "+05:45 offset conversion to UTC.",
+      "tags": [
+        "offset",
+        "fixed"
+      ]
+    }
+  ]
+}

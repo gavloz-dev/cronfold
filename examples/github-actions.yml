@@ -1,0 +1,12 @@
+# Example GitHub Actions scheduled workflow (fragment).
+# GitHub Actions cron runs in UTC; cronfold can audit the intended local zone.
+name: Nightly maintenance
+on:
+  schedule:
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+jobs:
+  maintenance:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "scheduled"
