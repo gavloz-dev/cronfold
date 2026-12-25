@@ -143,6 +143,7 @@ def test_cli_error_paths():
         (["check", "-e", "* * * * *", "--start", "2026-01-01T00:00:00"], 2, "must include an explicit"),
         (["next", "* * * * *", "--after", "bad"], 2, "invalid ISO-8601"),
         (["explain", "--timezone", "UTC", "--wall", "2026-01-01T00:00:00Z"], 2, "naive local wall time"),
+        (["explain", "--timezone", "UTC", "--wall", "not-a-date"], 2, "invalid naive local wall time"),
         (["conformance"], 2, "provide --adapter COMMAND or --self-check"),
     ]
     for args, code, expected in cases:

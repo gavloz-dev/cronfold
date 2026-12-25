@@ -128,7 +128,10 @@ def _cmd_next(args: argparse.Namespace) -> int:
 
 
 def _cmd_explain(args: argparse.Namespace) -> int:
-    wall = datetime.fromisoformat(args.wall)
+    try:
+        wall = datetime.fromisoformat(args.wall.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise CronfoldError(f"invalid naive local wall time {args.wall!r}") from exc
     if wall.tzinfo is not None:
         raise CronfoldError("--wall must be a naive local wall time (no offset)")
     res = resolve_wall_time(wall, args.timezone)

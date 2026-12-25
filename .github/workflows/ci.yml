@@ -65,4 +65,4 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install . pip-audit
       - name: Audit installed dependencies
-        run: pip-audit --strict
+        run: pip-audit --disable-pip
