@@ -22,7 +22,7 @@ def run_cli(*args):
 def test_version():
     res = run_cli("--version")
     assert res.returncode == 0
-    assert "cronfold 0.1.0" in res.stdout
+    assert "cronfold 0.1.1" in res.stdout
 
 
 def test_check_text_json_sarif_junit_and_exit_codes():

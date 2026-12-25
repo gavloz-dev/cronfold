@@ -25,7 +25,7 @@ from .model import (
 from .report import render_json, render_junit, render_sarif, render_text
 
 UTC = timezone.utc
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 ERROR_KINDS = {HazardKind.GAP_SKIP, HazardKind.FOLD_DOUBLE_FIRE}
 
 

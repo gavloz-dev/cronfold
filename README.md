@@ -31,7 +31,7 @@ pip install git+https://github.com/taraprive/cronfold.git@v0.1.0
 pip install -e ".[dev]"
 ```
 
-On Windows, install the `tzdata` extra if your system does not provide an IANA timezone database: `pip install "cronfold[tzdata]"`.
+On POSIX systems `cronfold` has zero runtime dependencies and uses the system IANA timezone database. On Windows, `tzdata` is installed automatically as a conditional dependency because Windows does not ship an IANA database.
 
 ## Quick start
 

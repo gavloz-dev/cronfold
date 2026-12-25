@@ -1,6 +1,6 @@
 # Architecture
 
-`cronfold` is organized as a small, layered Python package with zero runtime dependencies.
+`cronfold` is organized as a small, layered Python package with no runtime dependencies on POSIX (`tzdata` is a conditional dependency on Windows to supply an IANA timezone database).
 
 ```
 cronfold/

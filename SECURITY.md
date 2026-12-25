@@ -10,7 +10,7 @@ Report vulnerabilities privately through GitHub Security Advisories for `tarapri
 
 ## Threat model
 
-`cronfold` is a local library and CLI with **no runtime dependencies, no network access, and no credential handling**. Its most security-relevant surface is running untrusted third-party conformance adapters and parsing untrusted schedule files.
+`cronfold` is a local library and CLI with **no runtime dependencies on POSIX (only `tzdata` on Windows), no network access, and no credential handling**. Its most security-relevant surface is running untrusted third-party conformance adapters and parsing untrusted schedule files.
 
 | Surface | Threat | Mitigation |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ Report vulnerabilities privately through GitHub Security Advisories for `tarapri
 | Schedule discovery | YAML parser abuse (anchors/aliases/merge keys/billion laughs), path traversal, huge directory trees | Narrow line-oriented YAML extractor; anchors/aliases/merge keys/tabs are rejected; directory scan capped at 2,000 files; files read as UTF-8 text with explicit decode errors. |
 | Evaluation | DoS via huge windows or `* * * * *` expansion | 10-year window cap, 250,000-firing cap, 10,000-item `next_after` cap, calendar-date enumeration with safety limit. |
 | Timezone database | Invalid zone names | `zoneinfo.ZoneInfo` validation with `InvalidTimezoneError`; no filesystem path interpolation. |
-| Dependencies | Vulnerable packages | Zero runtime dependencies. Dev dependencies are pinned by lower bounds and checked by CI (`pip-audit`). |
+| Dependencies | Vulnerable packages | No runtime dependencies on POSIX; `tzdata>=2024.1` on Windows. Dev dependencies are pinned by lower bounds and checked by CI (`pip-audit`). |
 
 ## Secure usage guidance
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cronfold"
-version = "0.1.0"
+version = "0.1.1"
 description = "Formal DST-semantics specification, reference oracle, and conformance harness for cron schedulers"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -24,7 +24,7 @@ classifiers = [
     "Topic :: Software Development :: Testing",
     "Topic :: System :: Systems Administration",
 ]
-dependencies = []
+dependencies = ["tzdata>=2024.1; sys_platform == 'win32'"]
 
 [project.optional-dependencies]
 tzdata = ["tzdata>=2024.1"]
