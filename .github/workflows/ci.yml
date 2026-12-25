@@ -44,8 +44,13 @@ jobs:
         run: python -m cronfold conformance --self-check
       - name: Reference adapter conformance
         run: python -m cronfold conformance --adapter "python adapters/reference_adapter.py"
-      - name: Differential conformance (croniter)
-        run: python -m cronfold conformance --adapter "python adapters/croniter_adapter.py"
+      - name: Differential conformance (croniter, informational)
+        run: python -m cronfold conformance --adapter "python adapters/croniter_adapter.py" --report-only --format json > croniter-conformance.json
+      - name: Upload differential conformance report
+        uses: actions/upload-artifact@v4
+        with:
+          name: croniter-conformance-py${{ matrix.python-version }}-${{ matrix.os }}
+          path: croniter-conformance.json
 
   dependency-audit:
     name: runtime dependency audit
@@ -60,4 +65,4 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install . pip-audit
       - name: Audit installed dependencies
-        run: python -m pip-audit
+        run: pip-audit --strict

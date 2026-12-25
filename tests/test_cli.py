@@ -122,6 +122,19 @@ def test_conformance_self_check_and_reference_adapter():
     assert "<testsuites " in junit.stdout
 
 
+def test_conformance_report_only():
+    strict = run_cli("conformance", "--adapter", f"{sys.executable} adapters/croniter_adapter.py")
+    assert strict.returncode == 1
+    informational = run_cli(
+        "conformance", "--adapter", f"{sys.executable} adapters/croniter_adapter.py",
+        "--report-only", "--format", "json",
+    )
+    assert informational.returncode == 0
+    summary = json.loads(informational.stdout)
+    assert summary["failed"] > 0
+    assert summary["failed"] + summary["passed"] + summary["errors"] == 34
+
+
 def test_cli_error_paths():
     cases = [
         (["check"], 2, "no schedules found"),

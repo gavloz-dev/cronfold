@@ -191,6 +191,8 @@ def _cmd_conformance(args: argparse.Namespace) -> int:
         for c in summary.cases:
             if c["status"] != "pass":
                 print(f"  [{c['status'].upper()}] {c['id']}: {c['message']}")
+    if args.report_only:
+        return 0
     return 0 if summary.failed == 0 and summary.errors == 0 else 1
 
 
@@ -250,6 +252,8 @@ def build_parser() -> argparse.ArgumentParser:
     conf.add_argument("--self-check", action="store_true", help="verify corpus against reference oracle")
     conf.add_argument("--timeout", type=float, default=30.0, help="adapter timeout in seconds")
     conf.add_argument("--format", choices=["text", "json", "junit"], default="text")
+    conf.add_argument("--report-only", action="store_true",
+                      help="report divergence without failing (for informational differential runs)")
     conf.set_defaults(func=_cmd_conformance)
     return parser
 

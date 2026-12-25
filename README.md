@@ -122,7 +122,7 @@ cronfold conformance --adapter "python adapters/croniter_adapter.py"
 Cases: 34 | passed=19 failed=14 errors=1
 ```
 
-The `error` is `impossible-date` (`0 0 30 2 *`), where `croniter` raises `CroniterBadDateError`. The 14 failures are concrete divergences in gap shifting, fold deduplication, and DOM/DOW AND semantics. Run the command yourself to reproduce; results depend on the installed `croniter` and tzdata versions.
+The `error` is `impossible-date` (`0 0 30 2 *`), where `croniter` raises `CroniterBadDateError`. The 14 failures are concrete divergences in gap shifting, fold deduplication, and DOM/DOW AND semantics. Run the command yourself to reproduce; results depend on the installed `croniter` and tzdata versions. Add `--report-only` to print the same summary while exiting `0` (used by CI for informational differential runs).
 
 ## Security and limits
 
@@ -135,7 +135,7 @@ python -m pip install -e ".[dev]"
 python -m coverage erase
 python -m coverage run -m pytest -q
 python -m coverage combine
-python -m coverage report -m      # 93% measured on 113 tests
+python -m coverage report -m      # 94% measured on 114 tests
 python -m cronfold conformance --self-check
 python -m cronfold conformance --adapter "python adapters/reference_adapter.py"
 ```
