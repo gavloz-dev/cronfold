@@ -28,7 +28,7 @@ dependencies = ["tzdata>=2024.1; sys_platform == 'win32'"]
 
 [project.optional-dependencies]
 tzdata = ["tzdata>=2024.1"]
-dev = ["pytest>=8", "coverage>=7", "croniter>=5", "ruff>=0.6"]
+dev = ["pytest>=8", "coverage>=7", "croniter>=5", "ruff>=0.6", "APScheduler==4.0.0a6"]
 
 [project.scripts]
 cronfold = "cronfold.cli:main"

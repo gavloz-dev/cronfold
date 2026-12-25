@@ -114,6 +114,7 @@ Bundled adapters:
 
 - `adapters/reference_adapter.py` — template and sanity check (34/34 pass)
 - `adapters/croniter_adapter.py` — exposes real `croniter` 8.0.1 behavior without policy translation
+- `adapters/apscheduler_adapter.py` — exposes APScheduler 4.0.0a6 `CronTrigger` results directly, including divergences from cronfold policies
 
 Measured with `croniter 8.0.1` on Python 3.11 (Windows, system tzdata):
 
@@ -123,6 +124,34 @@ Cases: 34 | passed=19 failed=14 errors=1
 ```
 
 The `error` is `impossible-date` (`0 0 30 2 *`), where `croniter` raises `CroniterBadDateError`. The 14 failures are concrete divergences in gap shifting, fold deduplication, and DOM/DOW AND semantics. Run the command yourself to reproduce; results depend on the installed `croniter` and tzdata versions. Add `--report-only` to print the same summary while exiting `0` (used by CI for informational differential runs).
+
+### APScheduler adapter
+
+For differential testing (the 4.x release used here is an alpha):
+
+```bash
+python -m pip install APScheduler==4.0.0a6
+cronfold conformance --adapter "python adapters/apscheduler_adapter.py" --report-only
+```
+
+The adapter calls `CronTrigger.from_crontab()` and `next()` without starting a
+scheduler or running jobs. It reports observed UTC instants over the inclusive
+start/exclusive end window, without translating `gap`, `fold`, `dom_dow_mode`,
+or cron syntax. Unsupported expressions, nonadvancing results, or more than
+10,000 firings produce per-case errors instead of truncated results. An upstream
+call that hangs is subject to the existing harness timeout. APScheduler is a
+development dependency only, not a cronfold runtime dependency.
+
+Measured on Linux with Python 3.12.16, APScheduler 4.0.0a6, and the system
+IANA database 2026c: 23 passed, 9 failed, 2 errors. The two errors are native
+rejections of `@daily` and `@hourly`; the failures include gap/fold and DOM/DOW
+policy differences. The installed tzdata 2026.6 wheel (IANA 2026f) was not
+used by the adapter. On this system the existing corpus self-check also
+reports a `havana-fold-both` mismatch (the 2026c oracle reports two instants,
+while the stored expectation contains one). That timezone-data difference is
+independent of this adapter. Results vary with scheduler and timezone-data
+versions.
+
 
 ## Security and limits
 
